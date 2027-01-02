@@ -3,6 +3,11 @@ import os
 import sys
 
 
+# The 3x render already splits its work over threads. When numpy's matrix library (OpenBLAS)
+# starts its own in each of them too, they get in each other's way. Set before numpy loads.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+
+
 def main():
     # torch's packages start helper processes on Linux; in the packaged app those run
     # this same program and must not open a second window

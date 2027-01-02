@@ -48,7 +48,7 @@ def _conv(x, w, b, stride=1):
     def strip(a):
         s = v[:, :, :, a:a + 32]
         out[:, a:a + 32] = (m @ s.reshape(m.shape[1], -1)).reshape(-1, *s.shape[3:]) + b[:, None, None]
-    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 1)) as pool:
         list(pool.map(strip, range(0, v.shape[3], 32)))
     return out
 
